@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fitness dashboard (demo)</title>
+<meta name="description" content="A fitness dashboard demo with invented sample data: fueling, overview, body, running and training.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&family=Outfit:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="overview.css">
+<link rel="stylesheet" href="body.css">
+<link rel="stylesheet" href="running.css">
+<link rel="stylesheet" href="training.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="demo.css">
+<script src="credit.js"></script>
+<script src="demo.js"></script>
+<script src="theme.js"></script>
+</head>
+<body>
+<nav id="rail" aria-label="Dashboard tabs"></nav>
+<main>
+  <button id="mode" data-mode-switch type="button" role="switch" aria-checked="false" aria-label="Dark mode"><i aria-hidden="true"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg></i></button>
+  <div id="banner" role="status" hidden></div>
+  <div id="overview" hidden></div>
+  <div id="body" hidden></div>
+  <div id="running" hidden></div>
+  <div id="training" hidden></div>
+  <div id="fueling">
+  <header id="top">
+    <div class="ttl"><h1>Fueling</h1><p id="subtitle"></p></div>
+    <div class="tools">
+      <div class="seg" id="types" role="group" aria-label="Day type"></div>
+      <div class="seg" id="views" role="group" aria-label="View">
+        <button data-view="day">Day</button><button data-view="week">Week</button>
+      </div>
+      <button class="pill" id="edit-targets">Edit targets</button>
+    </div>
+  </header>
+
+  <section class="row r1">
+    <article class="glass" id="cal" aria-label="Calories and macros"></article>
+    <article class="plum" aria-label="AI Nutritionist">
+      <div id="coach"></div>
+      <div class="tell">
+        <label for="meal">Tell your nutritionist what you ate</label>
+        <div class="quick" id="quick"></div>
+        <form id="meal-form">
+          <input id="meal" autocomplete="off" maxlength="600" placeholder="2 eggs, 2 slices sourdough, iced latte">
+          <button type="button" id="mic" hidden aria-label="Dictate your meal"></button>
+          <button type="submit" id="send" aria-label="Log this meal"></button>
+        </form>
+        <p id="meal-status" role="status"></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="row r2">
+    <article class="teal" id="water" aria-label="Hydration"></article>
+    <article class="glass" id="meals" aria-label="Today's meals"></article>
+  </section>
+
+  <section class="glass prep" aria-label="Weekly meal prep">
+    <div class="prephead">
+      <div><h2>Weekly meal prep</h2><p id="prep-sum"></p></div>
+      <div class="seg tabs" id="tabs" role="tablist"></div>
+    </div>
+    <div id="pane"></div>
+    <div id="import" hidden><p class="hint">Recipe link import is off in this demo.</p></div>
+  </section>
+  </div>
+</main>
+<div id="mobile"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="planner.js"></script>
+<script src="demo-recipes.js"></script>
+<script src="demo-data.js"></script>
+<script src="health.js"></script>
+<script src="body.js"></script>
+<script src="overview.js"></script>
+<script src="running.js"></script>
+<script src="training.js"></script>
+<script src="mobile.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

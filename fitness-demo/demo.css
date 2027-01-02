@@ -1,0 +1,10 @@
+/* The demo label and credit. In the page flow, so it never covers a control. Loaded last. */
+#demo-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;min-height:40px;
+  padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));
+  background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);font:500 14px/1.4 var(--sans)}
+#demo-bar strong{font-weight:700}
+#demo-bar a{display:inline-block;padding:2px 0;color:var(--acct);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+body.mb-on #mb-page{padding-top:16px}
+@media(min-width:1240px){#overview{height:calc(100vh - 155px)}}
+/* A link such as #body must not scroll the label and credit out of view. */
+#fueling,#overview,#body,#running,#training{scroll-margin-top:100vh}

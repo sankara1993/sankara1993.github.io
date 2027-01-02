@@ -1,0 +1,97 @@
+/* Athlete theme. Loaded last. All colors live here; theme.js sets data-mode="light" or "dark" on <html>.
+   --panel is the strong card (Readiness, Body battery, Hydration...): white in light mode, raised gray in dark. */
+:root{--sans:Barlow,system-ui,sans-serif;--serif:"Barlow Condensed","Arial Narrow",sans-serif;--r:6px;--r2:10px;--shadow:none;
+--acc:#ff5a36;--onacc:#160603;--lime:var(--acc);--peach:var(--lav);--blush:var(--soft);--mint:var(--lav);--violet:var(--acct);
+--mp:var(--acc);--mc:var(--ink);--mf:var(--edge)}
+:root,:root[data-mode=light]{color-scheme:light;--ink:#111316;--onink:#fff;--mute:#5c6169;--stage:#fff;--glass:#fff;--sub:#fff;--card:#f6f6f6;--field:#fff;--lav:#f0f1f2;--hover:#e6e8ea;
+--line:#d9dbdf;--edge:#8b9199;--bar:#c6cad0;--soft:#ffe5dd;--acct:#b92f0c;--panel:#fff;--pline:var(--line);--pmute:var(--mute);--s1:#3b82e0;--s2:#8b9199;--s3:#ff9a80;--s4:#d93a14;--ok:#1f6b35;--warn:#fff0cf;--warnt:#6b4300;--bad:#fbe0e0;--badt:#8c1d1d;--blue:#1f63c4;--teal:#12868a}
+:root[data-mode=dark]{color-scheme:dark;--ink:#f5f5f3;--onink:#0c0e10;--mute:#a3a7ae;--stage:#0c0e10;--glass:#16191d;--sub:#14171a;--card:#1d2126;--field:#1d2126;--lav:#23272d;--hover:#2f353c;
+--line:#2c3138;--edge:#6f7781;--bar:#3d444d;--soft:#3a1d16;--acct:#ff7352;--panel:#1d2126;--pline:#333941;--pmute:#b9bec5;--s1:#7fb4ff;--s2:#e8e9eb;--s3:#ffb39e;--s4:#ff5a36;--ok:#6fce8a;--warn:#3a2e12;--warnt:#f3cf85;--bad:#421a1a;--badt:#ffb0b0;--blue:#6ea8ff;--teal:#4fc7c0}
+
+body::before{display:none}
+main{position:relative}
+.glass,#rail,.seg,.pill,.tr-stars span,.card,.day,.rn-day,.rn-wk,.rn-dec,.rn-pill,.rn-steps li,.bd-card,.tr-mark,.tr-drills button,.tr-prim p:not(.tr-k),.macro,.aisle,.mates button,#running .rn-ev,#ov-pop,#bd-pop,#banner{border:1px solid var(--line)}
+.glass,#rail{backdrop-filter:none;-webkit-backdrop-filter:none}
+.pill.dark,.rn-pill.dark{border-color:var(--ink)}.pill.dark:hover{background:var(--ink);opacity:.88}
+.plum,.teal,#overview .moss,.bd-moss{border:1px solid var(--pline)}
+.plum :focus-visible,.teal :focus-visible{outline-color:var(--acc)}
+#rail button[aria-current]{background:var(--acc);color:var(--onacc)}
+#toast{background:#1d2126;color:#fff;border:1px solid #333941}
+dialog{border-color:var(--line)}dialog::backdrop{background:#000a;backdrop-filter:none}
+textarea,dialog input,dialog select,.tr-lift input,.tr-mf input,#ov-ask,#tr-form,#meal-form{background:var(--field)}
+.bar{background:var(--line)}
+
+/* Type: condensed capitals for titles, heavy condensed numerals */
+h1,#training h1,#body h1,#ov-top h1{font:800 54px/.92 var(--serif);text-transform:uppercase;letter-spacing:0}
+h2,#overview h2,#body h2,#running h2,#training h2,.chead h2{font:700 22px/1.1 var(--serif);text-transform:uppercase;letter-spacing:.01em}
+.prephead h2,#running .rn-ph h2,#training .tr-wh h2{font-size:28px}
+#training .tr-head h2{font:800 46px/.95 var(--serif);letter-spacing:0;margin:12px 0 6px}
+#running .rn-sh h2{font:800 30px/1 var(--serif)}
+.tr-bh h3,.tr-lh h4,.tr-mg h3,.day h3,.aisle h3,.dh h2{font:700 20px/1.1 var(--serif);text-transform:uppercase;letter-spacing:.01em}.dh h2{font-size:28px}
+.day h3 button{font-family:var(--sans);text-transform:none}.aisle h3 span{font-family:var(--sans);text-transform:none}
+#ov-top .ital{font:500 18px/1.35 var(--sans);letter-spacing:0;color:var(--mute);margin-top:8px}
+.hero{letter-spacing:0;font-size:84px}.big{font-size:44px}.card .k{font-size:36px;letter-spacing:0}.tot b,.macro .num strong{font-size:26px}
+.rn-big b{font-size:84px;letter-spacing:0;line-height:.9}.rn-facts b{font-size:38px}.rn-db b,.bd-card b{font:800 32px/1.05 var(--serif);letter-spacing:0}.rn-db b small,.bd-card b small{font-family:var(--sans)}
+.rn-dt b,.tr-day .t b{font:700 19px/1.1 var(--serif);text-transform:uppercase}
+.bd-score b{letter-spacing:0;font-size:96px;line-height:.9}.ring .rk{font-size:40px}.gauge .gn{font-size:38px}.gauge .gl{transform:translateY(-5px)}.bot b{font-size:34px}
+.tr-big,.tr-what{letter-spacing:0;font-size:44px;line-height:1;text-transform:uppercase}.tr-big small,.tr-what small{text-transform:none}.tr-day .v{font-size:36px}.tr-fl b{font-size:72px;line-height:.85}.tr-count b{font-size:60px}.tr-reads b{font-size:56px;line-height:1}.tr-trio b{font-size:32px}
+
+/* Accent surfaces */
+#send,.dl,#ov-day .now span,.sw:hover,.wbtn button[aria-pressed=true],.rn-done.on i{background:var(--acc);color:var(--onacc)}
+#mic{color:var(--ink)}#meal-form{background:var(--glass);border:1px solid var(--edge)}
+.led,.cue p span{color:var(--pmute)}
+.leftpill,.tr-bd.soft{color:var(--acct)}
+.week .col i{background:var(--bar)}.week button[aria-pressed=true] .col i{background:var(--acc)}
+.pic,.ico{background:var(--lav)!important}
+.day.now{box-shadow:0 0 0 2px var(--acc)}
+.vb .now::before{background:#ff5a3640}
+#bd-bat .seg,.mini{border:0!important}
+.bd-chart i{background:var(--ink)}.bd-chart .bd-d i{background:var(--acc)}
+.bd-foot b{background:#ff5a3626;border-color:#ff5a3659;color:var(--acct)}
+[data-mode=light] .bd-orb{mix-blend-mode:normal}
+.bd-state.grey{background:var(--lav);color:var(--mute)}
+.rn-nodes .done i,.tr-mark.on i,.tr-drills .on i,.tr-dots .done i{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.rn-nodes .now i{box-shadow:0 0 0 4px var(--soft)}.tr-dots .now i{box-shadow:0 0 0 3px var(--soft)}
+.rn-steps .main i,.rn-dt i{background:var(--acc);color:var(--onacc)}
+.rn-ticks{background:repeating-linear-gradient(90deg,var(--bar) 0 2px,transparent 2px 8px)}
+.rn-day.today::before{background:var(--acc)}.rn-day.key::before{background:var(--ink)}
+#running .rn-top{color:var(--onacc)}.rn-top span{background:var(--onacc);border-color:var(--onacc);color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}.rn-top span i{background:var(--acc)}.rn-ok{background:var(--lav)}
+.rn-sheet{background:var(--glass)}#running .rn-steps li.main{border-color:transparent}
+.rn-key .dash{border-color:var(--ink)}
+.tr-pill{background:var(--acc);color:var(--onacc)}
+.tr-lift{background:none;border-radius:0;border-top:1px solid var(--line);padding:14px 0 6px;margin:0}
+.tr-lift input{font-weight:700;font-size:16px}.tr-lift input::placeholder{font-weight:500}.tr-lift td{font-size:15px}
+.tr-b{border:1px solid var(--line)}.mur{background:var(--sub)}.tr-trio p{background:var(--card)}
+.tr-unit{background:var(--lav)}.tr-warn button,.tr-warn.ok button{background:var(--ink);color:var(--onink)}.tr-warn.ok{background:var(--lav)}
+.tr-day{border-width:1px}
+.tr-ring{width:72px;height:72px}.tr-road{height:190px}.tr-road .done i,.tr-road .now i{background:var(--ink)}
+.tr-src.ig,.tr-src.tt{color:var(--ink)}.src.starter{background:var(--glass);color:var(--ink);border:1px solid var(--line)}
+#tr-coach{background:var(--acc);color:var(--onacc)}#tr-coach :focus-visible{outline-color:var(--onacc)}
+.tr-ch span,.tr-ch .off{background:#16060326;color:var(--onacc)}.tr-cue{font:700 27px/1.08 var(--serif)}.tr-note,.tr-from,.tr-from button{color:var(--onacc)}.tr-clip,.tr-clip:hover{background:var(--onacc);color:#fff}
+
+/* Light mode: the strong cards use the same pale grays as every other card */
+[data-mode=light] :is(.hp,.timing div,.quick button){background:var(--card);border-color:var(--line)}
+[data-mode=light] :is(.tag,.tp,.bd-tag,.bd-frost,#bd-bat .seg,.wbtn button:not([aria-pressed=true])){background:var(--lav);border-color:var(--line)}
+[data-mode=light] .mini{background:var(--lav)!important}
+[data-mode=light] :is(.quick button,.wbtn button:not([aria-pressed=true])):hover{background:var(--hover)}
+
+/* The light/dark switch: same spot on every tab. Overview and Running have no header row, so they make room for it.
+   .mode-sw is the phone app's copy: it shares the looks and mobile.css places it. */
+#mode{position:absolute;z-index:4;top:24px;right:28px}
+:is(#mode,.mode-sw){display:flex;align-items:center;gap:8px;height:44px;padding:0 2px;font-size:14px;font-weight:500;color:var(--mute)}
+:is(#mode,.mode-sw):hover{color:var(--ink)}
+:is(#mode,.mode-sw) i{position:relative;width:54px;height:30px;border-radius:15px;background:var(--card);border:1px solid var(--edge)}
+:is(#mode,.mode-sw) i::before{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:var(--acc);transition:transform .2s}
+:is(#mode,.mode-sw) svg{position:absolute;top:6px;width:16px;height:16px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is(#mode,.mode-sw) .sun{left:6px}:is(#mode,.mode-sw) .moon{right:6px}
+[data-mode=light] :is(#mode,.mode-sw) .sun,[data-mode=dark] :is(#mode,.mode-sw) .moon{stroke:var(--onacc)}
+[data-mode=dark] :is(#mode,.mode-sw) i::before{transform:translateX(24px)}
+#top,#tr-top,#body .bd-head{padding-right:72px;min-height:54px}
+body.ov main,body.rn main{padding-top:74px}
+#overview{height:calc(100vh - 90px)}
+@media(max-width:1239px){#overview{height:auto}}
+@media(max-width:760px){
+#mode{top:calc(14px + env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
+#top,#tr-top,#body .bd-head{padding-right:0}.ttl{padding-right:70px}
+body.ov main,body.rn main{padding-top:calc(66px + env(safe-area-inset-top))}
+h1,#training h1,#body h1,#ov-top h1{font-size:46px}#training .tr-head h2{font-size:38px}.hero,.rn-big b{font-size:68px}.tr-reads b{font-size:40px}}
